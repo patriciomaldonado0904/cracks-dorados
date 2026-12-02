@@ -2274,60 +2274,82 @@
    "played": true,
    "stats": {
     "esteban": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "chalo": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "gonzalo-fernandez": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "hector-meli": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "juan-pablo-flores": {
-     "c": 1
+     "c": 1,
+     "min": 60
+    },
+    "luisfe-navarro": {
+     "c": 1,
+     "min": 20
     },
     "rodrigo-villanueva": {
-     "c": 1
+     "c": 1,
+     "min": 50
     },
     "andres-rebolledo": {
-     "c": 1
+     "c": 1,
+     "min": 30
     },
     "felipe-diaz": {
-     "c": 1
+     "c": 1,
+     "min": 60
     },
     "gato-espinoza": {
-     "c": 1
+     "c": 1,
+     "min": 0
     },
     "guille-lizama": {
-     "c": 1
+     "c": 1,
+     "min": 30
     },
     "maja": {
-     "c": 1
+     "c": 1,
+     "min": 0
     },
     "wato-warner": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "manuel-neira": {
-     "c": 1
+     "c": 1,
+     "min": 0
     },
     "pablo-griffith": {
-     "c": 1
+     "c": 1,
+     "min": 40
     },
     "paulo-cecim": {
      "c": 1,
+     "min": 30,
      "g": 1
     },
     "renio-fabrega": {
-     "c": 1
+     "c": 1,
+     "min": 60
     },
     "titi-barrales": {
      "c": 1,
+     "min": 60,
      "g": 3
     },
     "vicho-padilla": {
      "c": 1,
+     "min": 60,
      "g": 1
     }
    },
