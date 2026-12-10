@@ -484,7 +484,7 @@ function matchCard(m){
   const tn = T==="all" ? `${(D.tournaments.find(x=>x.id===m.t)||{}).name||""} · ` : "";
   return `<button class="match${m.played?"":" pend"}" data-p="${m.id}">
     <span class="fe">Fecha<b>${m.fecha}</b></span>
-    <span style="min-width:0"><span class="rv" style="display:block">vs ${esc(m.rival)}</span><span class="small muted">${esc(tn)}${date?esc(date)+" · ":""}${m.played?(n?`${n} convocados`:"Minutos sin cargar"):esc(m.note||"Por jugar")}</span>${(()=>{ const sc=Object.entries(m.stats||{}).filter(([,e])=>+e.g>0).map(([id,e])=>[(D.players.find(p=>p.id===id)||{}).name,+e.g]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]); return sc.length?`<span class="small" style="display:block;margin-top:2px;white-space:normal">⚽ ${sc.map(([n,g])=>esc(n)+(g>1?" ×"+g:"")).join(", ")}</span>`:""; })()}</span>
+    <span style="min-width:0"><span class="rv" style="display:block">vs ${esc(m.rival)}</span><span class="small muted">${esc(tn)}${date?esc(date)+" · ":""}${m.played?(n?`${n} convocados`:"Minutos sin cargar"):esc(m.note||"Por jugar")}</span>${(()=>{ const sc=Object.entries(m.stats||{}).filter(([,e])=>+e.g>0).map(([id,e])=>[(D.players.find(p=>p.id===id)||{}).name,+e.g]).filter(x=>x[0]).sort((a,b)=>b[1]-a[1]); const l=sc.map(([n,g])=>esc(n)+(g>1?" ×"+g:"")); if(+m.og) l.push("Autogol"+(+m.og>1?" ×"+m.og:"")); return l.length?`<span class="small" style="display:block;margin-top:2px;white-space:normal">⚽ ${l.join(", ")}</span>`:""; })()}</span>
     <span class="res">${r?`${m.gf}–${m.gc} <span class="chip ${r}">${r}</span>`:`<span class="chip n">${m.played?"S/R":"Por jugar"}</span>`}</span>
   </button>`;
 }
@@ -503,6 +503,7 @@ function vPartido(id){
   <div class="panel"><div class="row"><div><div class="small muted">${esc(tn)} · Fecha ${m.fecha}${m.date?" · "+esc(new Date(m.date+"T12:00").toLocaleDateString("es-CL",{weekday:"long",day:"numeric",month:"long"})):""}</div>
     <h2 style="font-size:30px">Cracks ${r?`${m.gf} – ${m.gc}`:"vs"} ${esc(m.rival)}</h2></div><span class="spacer"></span>${r?`<span class="chip ${r}" style="font-size:15px">${r==="G"?"Victoria":r==="E"?"Empate":"Derrota"}</span>`:""}
     ${coach?`<button class="btn dark" data-act="edit" data-id="${m.id}">Editar partido</button>`:""}</div></div>
+  ${m.figura&&pById(m.figura)?`<div class="panel" data-j="${m.figura}" style="cursor:pointer;border-color:var(--gold)"><h3>Figura del partido</h3><h2>★ ${esc(pById(m.figura).name)}</h2></div>`:""}
   ${goalsDetail(m)}
   ${list.length?`<div class="tscroll"><table><thead><tr><th>Jugador</th><th>Min</th><th>G</th><th>A</th><th>TA</th><th>TR</th></tr></thead>
    <tbody>${list.map(({p,e})=>`<tr data-j="${p.id}"><td class="name"><span class="dorsal">${p.num??""}</span>${esc(p.name)}</td><td><b>${e.min==null?"s/r":e.min===0?"Banca":e.min+"′"}</b></td><td>${e.g||"–"}</td><td>${e.a||"–"}</td><td>${e.ta||"–"}</td><td>${e.tr||"–"}</td></tr>`).join("")}</tbody></table></div>
@@ -744,7 +745,7 @@ function vGoles(){
   const best=[...ms].sort((a,b)=>(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf)[0];
   const mx=Math.max(1,...ms.map(m=>Math.max(+m.gf,+m.gc))), U=90/mx, dnH=Math.max(...ms.map(m=>+m.gc))*U+4;
   const A=agg(T); const gl=A.rows.filter(r=>r.g>0).sort((a,b)=>b.g-a.g||a.min-b.min);
-  const asg=ms.reduce((a,m)=>a+scorers(m).reduce((x,y)=>x+y.g,0),0), unas=Math.max(0,gf-asg);
+  const asg=ms.reduce((a,m)=>a+(+m.og||0)+scorers(m).reduce((x,y)=>x+y.g,0),0), unas=Math.max(0,gf-asg);
   const chart=ms.map(m=>`<div class="gcol" data-p="${m.id}" title="Fecha ${m.fecha} vs ${esc(m.rival)}: ${m.gf}–${m.gc}">
      <span class="v" style="color:var(--win)">${m.gf}</span><div class="up" style="height:94px"><b style="height:${(+m.gf*U).toFixed(1)}px"></b></div>
      <div class="dn" style="height:${dnH.toFixed(0)}px"><b style="height:${(+m.gc*U).toFixed(1)}px"></b></div><span class="v" style="color:var(--loss)">${m.gc}</span>
@@ -765,7 +766,7 @@ function vGoles(){
    ${unas&&asg?`<p class="note">${unas} gol(es) de ${gf} sin goleador asignado.</p>`:""}</section>
   <section class="panel"><h3>Goleadores por partido</h3>${[...ms].reverse().map(m=>{ const sc=scorers(m), tot=sc.reduce((a,b)=>a+b.g,0);
     return `<div class="gmatch"><div style="min-width:0"><b>vs ${esc(m.rival)}</b> <span class="small muted">· F${m.fecha}${T==="all"?" "+((D.tournaments.find(t=>t.id===m.t)||{}).name||"").replace(/ \d{4}$/,""):""}</span>
-      ${sc.length?`<div class="sc">${sc.map(x=>`<span>${esc(x.p.name)}${x.g>1?" ×"+x.g:""}</span>`).join("")}${tot<+m.gf?`<span class="muted">${+m.gf-tot} sin asignar</span>`:""}</div>`:`<div class="small muted">${+m.gf?"Sin goleadores cargados":"No convirtió"}</div>`}</div>
+      ${sc.length?`<div class="sc">${sc.map(x=>`<span>${esc(x.p.name)}${x.g>1?" ×"+x.g:""}</span>`).join("")}${+m.og?`<span>Autogol${+m.og>1?" ×"+m.og:""}</span>`:""}${tot+(+m.og||0)<+m.gf?`<span class="muted">${+m.gf-tot-(+m.og||0)} sin asignar</span>`:""}</div>`:`<div class="small muted">${+m.gf?"Sin goleadores cargados":"No convirtió"}</div>`}</div>
       <span class="res" style="font-size:18px">${m.gf}–${m.gc} <span class="chip ${result(m)}">${result(m)}</span></span>
       ${coach&&+m.gf?`<button class="btn" data-act="g-edit" data-id="${m.id}">Cargar goleadores</button>`:"<span></span>"}</div>`; }).join("")}</section>
   </div>`;
@@ -782,7 +783,7 @@ function openScorers(id){
     <p class="note">Si un goleador no estaba en la lista de convocados, queda marcado como convocado en ese partido.</p>
     <div class="row"><span class="spacer"></span><button type="button" class="btn" data-x>Cancelar</button><button type="submit" class="btn pri">Listo</button></div></form></div>`;
   const f=$("#gform");
-  const count=()=>{ const t=[...f.querySelectorAll(".gg")].reduce((a,i)=>a+(parseInt(i.value,10)||0),0); const c=$("#g-count"); c.className="okchip "+(t===+m.gf?"ok":"warn"); c.textContent=`${t} de ${m.gf} goles asignados`; };
+  const count=()=>{ const t=[...f.querySelectorAll(".gg")].reduce((a,i)=>a+(parseInt(i.value,10)||0),0); const c=$("#g-count"); const T2=t+(+m.og||0); c.className="okchip "+(T2===+m.gf?"ok":"warn"); c.textContent=`${T2} de ${m.gf} goles asignados`; };
   count(); f.addEventListener("input",e=>{ if(e.target.id==="g-q"){ const q=e.target.value.toLowerCase(); f.querySelectorAll("tbody tr").forEach(tr=>tr.hidden=!tr.textContent.toLowerCase().includes(q)); } else count(); });
   f.addEventListener("click",e=>{ if(e.target.closest("[data-x]")) closeSheet(); });
   f.addEventListener("submit",e=>{ e.preventDefault(); m.stats=m.stats||{};
@@ -825,25 +826,28 @@ function vLive(){
     return `<div class="lcard"><button class="lbtn${v?" has":""}" data-live-p="${p.id}"><span class="n">${esc(p.name)}<small>${grp(p.id)===0?"Titular":grp(p.id)===1?"Suplente":"Plantel"}${e.g?` · ${e.g} gol${e.g>1?"es":""}`:""}${e.a?` · ${e.a} asist.`:""}</small></span><span class="c">${v?(liveMode==="g"?"⚽ ":"🅰 ")+v:"+"}</span></button>${v?`<button class="lminus" data-live-m="${p.id}" aria-label="Restar ${liveMode==="g"?"un gol":"una asistencia"} a ${esc(p.name)}" title="Restar uno">−</button>`:""}</div>`; };
   return `<div class="board"><div class="sc"><div class="tm">Cracks</div><div class="nums">${m.gf||0} – ${m.gc||0}</div><div class="tm">${esc(m.rival)}</div></div>
     <div class="meta"><span>● En vivo</span>${m.kick?`<span>Min ${liveMin(m)}′ aprox.</span>`:""}<span id="svst" class="svst">${esc(liveState)}</span></div>
-    <div class="acts"><button class="btn" data-act="live-rival">+ Gol de ${esc(m.rival)}</button>${+m.gc?`<button class="btn" data-act="live-rival-minus">− Gol de ${esc(m.rival)}</button>`:""}<button class="btn" data-act="live-undo" ${ev.length?"":"disabled"}>Deshacer último</button><button class="btn pri" data-act="live-end">Terminar partido</button></div></div>
+    <div class="acts"><button class="btn" data-act="live-rival">+ Gol de ${esc(m.rival)}</button>${+m.gc?`<button class="btn" data-act="live-rival-minus">− Gol de ${esc(m.rival)}</button>`:""}<button class="btn" data-act="live-og">+ Autogol rival</button>${+m.og?`<button class="btn" data-act="live-og-minus">− Autogol</button>`:""}<button class="btn" data-act="live-undo" ${ev.length?"":"disabled"}>Deshacer último</button><button class="btn pri" data-act="live-end">Terminar partido</button></div></div>
   <section class="panel"><div class="row" style="margin-bottom:10px"><h3 style="margin:0">Toca al jugador que ${liveMode==="g"?"hizo el gol":"dio la asistencia"} · el “−” rojo resta uno</h3><span class="spacer"></span>
     <div class="mode"><button data-act="live-mode" data-m="g" aria-pressed="${liveMode==="g"}">Gol</button><button class="a" data-act="live-mode" data-m="a" aria-pressed="${liveMode==="a"}">Asistencia</button></div></div>
     <div class="lgrid">${pl.map(btn).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn ghost small" data-act="live-all">${liveAll?"Mostrar solo convocados":"Mostrar todo el plantel"}</button></div></section>
-  <section class="panel"><h3>Registro del partido</h3>${ev.length?`<ul class="evlog">${[...ev].reverse().map(x=>`<li><b>${x.min?x.min+"′":"–"}</b>${x.t==="r"?`Gol de ${esc(m.rival)}`:x.t==="g"?`⚽ Gol de ${esc((pById(x.pid)||{}).name||"?")}`:`Asistencia de ${esc((pById(x.pid)||{}).name||"?")}`}</li>`).join("")}</ul>`:`<p class="note">Todavía no hay goles.</p>`}</section>`;
+  <section class="panel"><h3>Registro del partido</h3>${ev.length?`<ul class="evlog">${[...ev].reverse().map(x=>`<li><b>${x.min?x.min+"′":"–"}</b>${x.t==="r"?`Gol de ${esc(m.rival)}`:x.t==="og"?"⚽ Autogol rival":x.t==="g"?`⚽ Gol de ${esc((pById(x.pid)||{}).name||"?")}`:`Asistencia de ${esc((pById(x.pid)||{}).name||"?")}`}</li>`).join("")}</ul>`:`<p class="note">Todavía no hay goles.</p>`}</section>`;
 }
 function liveAdd(m,t,pid){ m.events=m.events||[]; m.stats=m.stats||{};
   if(t==="r"){ m.gc=(+m.gc||0)+1; }
+  else if(t==="og"){ m.og=(+m.og||0)+1; m.gf=(+m.gf||0)+1; }
   else { let st=m.stats[pid]; if(!st) st=m.stats[pid]={c:1}; if(t==="g"){ st.g=(+st.g||0)+1; m.gf=(+m.gf||0)+1; } else st.a=(+st.a||0)+1; }
   m.events.push({t,pid:pid||null,min:liveMin(m)}); }
 function liveRemove(m,t,pid){ m.stats=m.stats||{}; m.events=m.events||[];
-  for(let i=m.events.length-1;i>=0;i--){ const x=m.events[i]; if(x.t===t&&(t==="r"||x.pid===pid)){ m.events.splice(i,1); break; } }
+  for(let i=m.events.length-1;i>=0;i--){ const x=m.events[i]; if(x.t===t&&(t==="r"||t==="og"||x.pid===pid)){ m.events.splice(i,1); break; } }
   if(t==="r"){ m.gc=Math.max(0,(+m.gc||0)-1); return; }
+  if(t==="og"){ if(+m.og>0){ m.og--; m.gf=Math.max(0,(+m.gf||0)-1); } return; }
   const st=m.stats[pid]; if(!st) return;
   if(t==="g"){ if(+st.g>0){ st.g=+st.g-1; m.gf=Math.max(0,(+m.gf||0)-1); } if(!st.g) delete st.g; }
   else { if(+st.a>0) st.a=+st.a-1; if(!st.a) delete st.a; } }
 function liveUndo(m){ const x=(m.events||[]).pop(); if(!x) return;
   if(x.t==="r") m.gc=Math.max(0,(+m.gc||0)-1);
+  else if(x.t==="og"){ m.og=Math.max(0,(+m.og||0)-1); m.gf=Math.max(0,(+m.gf||0)-1); }
   else { const st=m.stats[x.pid]; if(st){ if(x.t==="g"){ st.g=Math.max(0,(+st.g||0)-1); if(!st.g) delete st.g; m.gf=Math.max(0,(+m.gf||0)-1); } else { st.a=Math.max(0,(+st.a||0)-1); if(!st.a) delete st.a; } } } }
 $("#main").addEventListener("click",e=>{
   const mn=e.target.closest("[data-live-m]"); if(mn&&coach){ const m=liveMatch(); if(!m) return; const p=pById(mn.dataset.liveM); liveRemove(m,liveMode,p.id); render(); liveTouch(liveMode==="g"?`Gol restado a ${p.name}`:`Asistencia restada a ${p.name}`); return; }
@@ -856,14 +860,14 @@ setInterval(()=>{ if(route()==="vivo"&&liveMatch()&&!document.querySelector(".sh
 function goalsDetail(m){
   if(!m.played||result(m)==null) return "";
   const sc=scorers(m); const as=Object.entries(m.stats||{}).filter(([,e])=>+e.a>0).map(([id,e])=>({p:pById(id),a:+e.a})).filter(x=>x.p).sort((a,b)=>b.a-a.a);
-  const ev=(m.events||[]).filter(x=>x.t==="g"||x.t==="r");
-  let gf=0,gc=0; const seq=ev.map(x=>{ if(x.t==="g") gf++; else gc++; return {x,gf,gc}; });
+  const ev=(m.events||[]).filter(x=>x.t==="g"||x.t==="r"||x.t==="og");
+  let gf=0,gc=0; const seq=ev.map(x=>{ if(x.t==="r") gc++; else gf++; return {x,gf,gc}; });
   const tot=sc.reduce((a,b)=>a+b.g,0);
-  if(!sc.length&&!as.length&&!ev.length) return +m.gf?`<section class="panel"><h3>Goles del partido</h3><p class="note">Goleadores sin cargar.${coach?" Cárgalos desde la pestaña Goles.":""}</p></section>`:"";
+  if(!sc.length&&!as.length&&!ev.length&&!+m.og) return +m.gf?`<section class="panel"><h3>Goles del partido</h3><p class="note">Goleadores sin cargar.${coach?" Cárgalos desde la pestaña Goles.":""}</p></section>`:"";
   return `<section class="panel"><h3>Goles del partido</h3>
-    ${sc.length?`<div class="sc" style="display:flex;flex-wrap:wrap;gap:6px">${sc.map(x=>`<span data-j="${x.p.id}" style="cursor:pointer;border:1px solid var(--win);background:color-mix(in srgb,var(--win) 10%,var(--surface));border-radius:999px;padding:4px 12px;font-weight:700">⚽ ${esc(x.p.name)}${x.g>1?" ×"+x.g:""}</span>`).join("")}${tot<+m.gf?`<span class="muted small" style="align-self:center">${+m.gf-tot} sin asignar</span>`:""}</div>`:""}
+    ${sc.length||+m.og?`<div class="sc" style="display:flex;flex-wrap:wrap;gap:6px">${sc.map(x=>`<span data-j="${x.p.id}" style="cursor:pointer;border:1px solid var(--win);background:color-mix(in srgb,var(--win) 10%,var(--surface));border-radius:999px;padding:4px 12px;font-weight:700">⚽ ${esc(x.p.name)}${x.g>1?" ×"+x.g:""}</span>`).join("")}${+m.og?`<span style="border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:700">⚽ Autogol rival${+m.og>1?" ×"+m.og:""}</span>`:""}${tot+(+m.og||0)<+m.gf?`<span class="muted small" style="align-self:center">${+m.gf-tot-(+m.og||0)} sin asignar</span>`:""}</div>`:""}
     ${as.length?`<p class="small" style="margin:10px 0 0"><b>Asistencias:</b> ${as.map(x=>esc(x.p.name)+(x.a>1?" ×"+x.a:"")).join(", ")}</p>`:""}
-    ${seq.length?`<h3 style="margin-top:14px">Cómo se dio</h3><ol class="evlog">${seq.map(({x,gf,gc})=>`<li><b>${gf}–${gc}</b>${x.t==="r"?`<span class="muted">Gol de ${esc(m.rival)}</span>`:`⚽ ${esc((pById(x.pid)||{}).name||"?")}`}</li>`).join("")}</ol>`:""}
+    ${seq.length?`<h3 style="margin-top:14px">Cómo se dio</h3><ol class="evlog">${seq.map(({x,gf,gc})=>`<li><b>${gf}–${gc}</b>${x.t==="r"?`<span class="muted">Gol de ${esc(m.rival)}</span>`:x.t==="og"?"⚽ Autogol rival":`⚽ ${esc((pById(x.pid)||{}).name||"?")}`}</li>`).join("")}</ol>`:""}
   </section>`;
 }
 
@@ -925,6 +929,8 @@ $("#main").addEventListener("click", e=>{
     if(a==="live-start"){ const m=D.matches.find(x=>x.id===$("#live-pick").value); if(!m) return; m.live=true; m.played=true; m.gf=+m.gf||0; m.gc=+m.gc||0; m.kick=m.kick||Date.now(); m.stats=m.stats||{};
       const L=D.lineup&&D.lineup.matchId===m.id?D.lineup:null; if(L){ [...L.slots.map(x=>x.pid),...(L.bench||[])].filter(Boolean).forEach(pid=>{ m.stats[pid]=m.stats[pid]||{c:1}; }); }
       if(T!=="all"&&T!==m.t){ T=m.t; LS.set("cd.t",T); } render(); liveTouch("Partido en vivo vs "+m.rival); return; }
+    if(a==="live-og"){ const m=liveMatch(); liveAdd(m,"og"); render(); liveTouch("Autogol rival"); return; }
+    if(a==="live-og-minus"){ const m=liveMatch(); liveRemove(m,"og"); render(); liveTouch("Autogol restado"); return; }
     if(a==="live-rival"){ const m=liveMatch(); liveAdd(m,"r"); render(); liveTouch("Gol de "+m.rival); return; }
     if(a==="live-rival-minus"){ const m=liveMatch(); liveRemove(m,"r"); render(); liveTouch("Gol de "+m.rival+" restado"); return; }
     if(a==="live-undo"){ const m=liveMatch(); liveUndo(m); render(); liveTouch("Deshecho"); return; }
@@ -969,6 +975,8 @@ function openMatch(id){
       <label class="f">Duración (min)<input id="f-dur" type="number" min="10" value="${m.dur||80}"></label>
       <label class="f">Goles Cracks<input id="f-gf" type="number" min="0" value="${m.gf??""}"></label>
       <label class="f">Goles rival<input id="f-gc" type="number" min="0" value="${m.gc??""}"></label>
+      <label class="f">Autogoles del rival<input id="f-og" type="number" min="0" value="${m.og||""}"></label>
+      <label class="f">Figura<select id="f-fig"><option value="">—</option>${pl.map(p=>`<option value="${p.id}" ${p.id===m.figura?"selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
     </div>
     <label class="row small" style="cursor:pointer"><input type="checkbox" id="f-played" ${m.played?"checked":""}> Partido jugado (desmarca si está pendiente o suspendido)</label>
     <div class="row"><h3 style="margin:0">Convocados y minutos · <span id="cit-total"></span></h3><span class="spacer"></span><button type="button" class="btn" id="fillDur">Minutos completos a marcados sin dato</button></div>
@@ -992,6 +1000,7 @@ function openMatch(id){
     const num=v=> v===""?null:Math.max(0,parseInt(v,10)||0);
     m.t=$("#f-t").value; m.fecha=parseInt($("#f-fecha").value,10)||1; m.rival=$("#f-rival").value.trim(); m.date=$("#f-date").value;
     m.dur=parseInt($("#f-dur").value,10)||80; m.gf=num($("#f-gf").value); m.gc=num($("#f-gc").value); m.played=$("#f-played").checked;
+    m.og=num($("#f-og").value)||0; m.figura=$("#f-fig").value; if(!m.og) delete m.og; if(!m.figura) delete m.figura;
     if(!m.rival){ $("#f-rival").focus(); return; }
     const st={}; f.querySelectorAll("tbody tr[data-id]").forEach(tr=>{ if(!tr.querySelector(".c").checked) return; const e={c:1};
       const mn=num(tr.querySelector(".min").value); if(mn!=null) e.min=mn;

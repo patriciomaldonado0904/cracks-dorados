@@ -2394,71 +2394,94 @@
    "played": true,
    "stats": {
     "esteban": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "chalo": {
-     "c": 1
+     "c": 1,
+     "min": 80
     },
     "gonzalo-fernandez": {
-     "c": 1
+     "c": 1,
+     "min": 20
     },
     "hector-meli": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "juan-pablo-flores": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "luisfe-navarro": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "rodrigo-villanueva": {
-     "c": 1
+     "c": 1,
+     "min": 0
     },
     "andres-rebolledo": {
-     "c": 1
+     "c": 1,
+     "min": 25
     },
     "felipe-diaz": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "gato-espinoza": {
-     "c": 1
+     "c": 1,
+     "min": 40
     },
     "guille-lizama": {
-     "c": 1
+     "c": 1,
+     "min": 30
     },
     "maja": {
-     "c": 1
+     "c": 1,
+     "min": 25
     },
     "wato-warner": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "ghazy-yarur": {
-     "c": 1
+     "c": 1,
+     "min": 20
     },
     "manuel-neira": {
      "c": 1,
-     "g": 4
+     "min": 65,
+     "g": 3
     },
     "marcelo-hernandez": {
-     "c": 1
+     "c": 1,
+     "min": 40
     },
     "pablo-griffith": {
-     "c": 1
+     "c": 1,
+     "min": 30
     },
     "paulo-cecim": {
-     "c": 1
+     "c": 1,
+     "min": 40
     },
     "renio-fabrega": {
-     "c": 1
+     "c": 1,
+     "min": 65
     },
     "vicho-padilla": {
      "c": 1,
+     "min": 65,
      "g": 1
     }
    },
    "note": "20:00 hrs",
    "live": false,
-   "events": [
+   "events": [],
+   "og": 1,
+   "figura": "manuel-neira",
+   "eventsPendientes": [
     {
      "t": "g",
      "pid": "manuel-neira",
