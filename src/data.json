@@ -2637,8 +2637,8 @@
     "label": ""
    },
    {
-    "x": 65.7,
-    "y": 12.4,
+    "x": 66.7,
+    "y": 26.7,
     "pid": "manuel-neira",
     "label": ""
    },
@@ -2655,9 +2655,9 @@
     "label": ""
    },
    {
-    "x": 65.2,
-    "y": 28,
-    "pid": "luisfe-navarro",
+    "x": 65.7,
+    "y": 11.4,
+    "pid": "titi-barrales",
     "label": ""
    },
    {
@@ -2672,8 +2672,7 @@
    "guille-lizama",
    "gato-espinoza",
    "andres-rebolledo",
-   "pablo-griffith",
-   "titi-barrales"
+   "pablo-griffith"
   ],
   "note": ""
  },
