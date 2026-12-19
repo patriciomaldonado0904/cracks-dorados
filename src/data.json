@@ -2644,86 +2644,175 @@
     }
    ],
    "figura": "manuel-neira"
+  },
+  {
+   "id": "cl-final",
+   "t": "cl26",
+   "fecha": 14,
+   "rival": "Stade",
+   "date": "2026-12-19",
+   "gf": null,
+   "gc": null,
+   "dur": 80,
+   "played": false,
+   "stats": {
+    "esteban": {
+     "c": 1
+    },
+    "cone": {
+     "c": 1
+    },
+    "luisfe-navarro": {
+     "c": 1
+    },
+    "rodrigo-granic": {
+     "c": 1
+    },
+    "chalo": {
+     "c": 1
+    },
+    "wato-warner": {
+     "c": 1
+    },
+    "andres-rebolledo": {
+     "c": 1
+    },
+    "hector-meli": {
+     "c": 1
+    },
+    "gonzalo-fernandez": {
+     "c": 1
+    },
+    "rodrigo-villanueva": {
+     "c": 1
+    },
+    "juan-pablo-flores": {
+     "c": 1
+    },
+    "juany": {
+     "c": 1
+    },
+    "guille-lizama": {
+     "c": 1
+    },
+    "marco": {
+     "c": 1
+    },
+    "wander-guerra": {
+     "c": 1
+    },
+    "felipe-diaz": {
+     "c": 1
+    },
+    "marcelo-hernandez": {
+     "c": 1
+    },
+    "maja": {
+     "c": 1
+    },
+    "gato-espinoza": {
+     "c": 1
+    },
+    "titi-cerda": {
+     "c": 1
+    },
+    "manuel-neira": {
+     "c": 1
+    },
+    "vicho-padilla": {
+     "c": 1
+    },
+    "ghazy-yarur": {
+     "c": 1
+    },
+    "renio-fabrega": {
+     "c": 1
+    },
+    "titi-barrales": {
+     "c": 1
+    },
+    "pablo-griffith": {
+     "c": 1
+    },
+    "paulo-cecim": {
+     "c": 1
+    }
+   },
+   "note": "Final del Año · vs Stade, campeón Apertura 2026"
   }
  ],
  "lineup": {
-  "matchId": "cl-p11",
-  "formation": "3-4-3",
+  "matchId": "cl-final",
+  "formation": "4-2-3-1",
   "slots": [
    {
-    "x": 49.8,
-    "y": 80.1,
+    "x": 50,
+    "y": 89,
     "pid": "esteban",
     "label": ""
    },
    {
-    "x": 11.7,
-    "y": 49.6,
+    "x": 13.9,
+    "y": 59.5,
     "pid": "hector-meli",
     "label": ""
    },
    {
-    "x": 38.5,
-    "y": 60.5,
+    "x": 38.1,
+    "y": 64.7,
     "pid": "chalo",
     "label": ""
    },
    {
-    "x": 16.7,
-    "y": 26.7,
-    "pid": "renio-fabrega",
+    "x": 64.9,
+    "y": 65.8,
+    "pid": "juan-pablo-flores",
     "label": ""
    },
    {
-    "x": 35.3,
-    "y": 11.7,
-    "pid": "vicho-padilla",
-    "label": ""
-   },
-   {
-    "x": 33.2,
-    "y": 40.7,
-    "pid": "felipe-diaz",
-    "label": ""
-   },
-   {
-    "x": 66.8,
-    "y": 26.5,
-    "pid": "manuel-neira",
-    "label": ""
-   },
-   {
-    "x": 89.4,
-    "y": 44.8,
+    "x": 88,
+    "y": 57.4,
     "pid": "gonzalo-fernandez",
     "label": ""
    },
    {
-    "x": 65.6,
-    "y": 41.6,
+    "x": 34.6,
+    "y": 45.2,
     "pid": "wato-warner",
     "label": ""
    },
    {
-    "x": 65.7,
-    "y": 11.4,
+    "x": 65.3,
+    "y": 44.3,
+    "pid": "felipe-diaz",
+    "label": ""
+   },
+   {
+    "x": 14.8,
+    "y": 22.8,
     "pid": "titi-barrales",
     "label": ""
    },
    {
-    "x": 70.7,
-    "y": 58.8,
-    "pid": "juan-pablo-flores",
+    "x": 49.5,
+    "y": 27.8,
+    "pid": "manuel-neira",
+    "label": ""
+   },
+   {
+    "x": 82.3,
+    "y": 23.9,
+    "pid": "renio-fabrega",
+    "label": ""
+   },
+   {
+    "x": 49.7,
+    "y": 9.2,
+    "pid": "vicho-padilla",
     "label": ""
    }
   ],
-  "bench": [
-   "maja",
-   "guille-lizama",
-   "gato-espinoza",
-   "andres-rebolledo",
-   "pablo-griffith"
-  ],
+  "bench": [],
   "note": ""
  },
  "warmup": {
